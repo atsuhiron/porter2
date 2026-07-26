@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porter Idle - 荷物運び放置ゲーム</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage">
+        <canvas id="game"></canvas>
+      </div>
+
+      <aside id="shop">
+        <h1>Porter Idle</h1>
+
+        <div id="hud">
+          <div class="hud-row"><span>所持金</span><span id="money">0</span></div>
+          <div class="hud-row"><span>ポーター</span><span id="porters">0</span></div>
+          <div class="hud-row"><span>配送完了</span><span id="delivered">0</span></div>
+          <div class="hud-row"><span>待機荷物</span><span id="waiting">0</span></div>
+        </div>
+
+        <div class="section">
+          <label for="strategySelect">移動戦略</label>
+          <select id="strategySelect"></select>
+        </div>
+
+        <div class="section">
+          <h2>アップグレード</h2>
+          <div id="upgrades"></div>
+        </div>
+
+        <p class="hint">
+          操作はアップグレード購入のみ。ポーター（白丸）が道に沿って荷物を自動配送します。
+          家のバッジ＝待機中の荷物数、頭上の黄色い四角＝運搬中の荷物。
+        </p>
+      </aside>
+    </div>
+
+    <!-- 依存順にロード（ES module は使わず file:// で動く classic script） -->
+    <script src="js/config.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/strategy.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/porter.js"></script>
+    <script src="js/economy.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

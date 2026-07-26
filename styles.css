@@ -1,0 +1,175 @@
+/* styles.css -- レイアウトとショップUIの見た目 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b1220;
+  color: #e2e8f0;
+  font-family: system-ui, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+
+#app {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+  min-height: 100%;
+}
+
+#stage {
+  flex: 0 0 auto;
+}
+
+#game {
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-width: 100%;
+}
+
+#shop {
+  flex: 1 1 300px;
+  max-width: 340px;
+  background: #111a2e;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+#shop h1 {
+  font-size: 20px;
+  margin: 0 0 14px;
+  letter-spacing: 0.5px;
+}
+
+#shop h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin: 0 0 10px;
+}
+
+#hud {
+  background: #0b1220;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-row span:first-child {
+  color: #94a3b8;
+}
+
+.hud-row span:last-child {
+  font-weight: 700;
+}
+
+.section {
+  margin-bottom: 18px;
+}
+
+.section > label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+#strategySelect {
+  width: 100%;
+  padding: 9px 10px;
+  background: #0b1220;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#upgrades {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upg {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "name cost"
+    "desc cost";
+  gap: 2px 10px;
+  text-align: left;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.05s;
+}
+
+.upg:hover:not(:disabled) {
+  border-color: #38bdf8;
+}
+
+.upg:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.upg:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upg-name {
+  grid-area: name;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.upg-desc {
+  grid-area: desc;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.upg-cost {
+  grid-area: cost;
+  align-self: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #fbbf24;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 18px 0 0;
+}
+
+@media (max-width: 960px) {
+  #app {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #shop {
+    max-width: none;
+  }
+}
